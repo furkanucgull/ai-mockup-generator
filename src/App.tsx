@@ -1,31 +1,29 @@
 import { useState } from "react";
+import ImageUpload from "./components/ImageUpload";
+import ImagePreview from "./components/ImagePreview";
+import GenerateButton from "./components/GenerateButton";
+import MockupSelectDropdown from "./components/MockupSelectDropdown";
 
 function App() {
   const [file, setFile] = useState<File | null>(null);
-
+  const [mockupType, setMockupType] = useState<string>("");
   return (
     <div style={{ padding: 40 }}>
       <h1>Mockup Generator</h1>
 
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => {
-          const selected = e.target.files?.[0];
-          if (selected) setFile(selected);
+      <ImageUpload onSelect={setFile} />
+
+      {file && <ImagePreview file={file} />}
+      <MockupSelectDropdown
+        mockupType={mockupType}
+        setMockupType={setMockupType} />
+
+      <GenerateButton
+        mockupType={mockupType}
+        onClick={() => {
+          console.log("Generate clicked", mockupType);
         }}
       />
-
-      {file && (
-        <div style={{ marginTop: 20 }}>
-          <p>{file.name}</p>
-          <img
-            src={URL.createObjectURL(file)}
-            alt="preview"
-            width={300}
-          />
-        </div>
-      )}
     </div>
   );
 }
